@@ -1,0 +1,234 @@
+/* ================== COMMON ================== */
+html.wcvd-no-scroll,
+body.wcvd-no-scroll { overflow: hidden !important; }
+
+/* ================== CỘT ẢNH BIẾN THỂ ================== */
+.wcvd-variant-column { width: 100%; }
+
+.wcvd-variant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* trì hoãn render item ngoài viewport để mượt */
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+
+.wcvd-variant-item {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wcvd-variant-item .wcvd-variant-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  /* ổn định tỷ lệ để giảm CLS (đổi nếu ảnh không vuông) */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.wcvd-variant-item.is-active .wcvd-variant-img {
+  outline: 2px solid var(--wcvd-accent, #222);
+  outline-offset: 2px;
+}
+
+/* ================== SKELETON ================== */
+@keyframes wcvd-pulse {
+  0% { opacity: .85; }
+  50% { opacity: .55; }
+  100% { opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce){
+  .wcvd-skeleton { animation: none !important; }
+}
+
+/* ================== LIGHTBOX CŨ (nếu dùng) ================== */
+.wcvd-lightbox[hidden]{ display: none !important; }
+.wcvd-lightbox{
+  position: fixed; inset: 0; z-index: 10000;
+  display: grid; place-items: end center;
+  padding: max(8px, 2vh) max(8px, 2vw);
+  pointer-events: none;
+}
+.wcvd-lightbox__backdrop{
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.62);
+  pointer-events: auto;
+}
+@media (min-width: 768px){
+  .wcvd-lightbox__backdrop{
+    -webkit-backdrop-filter: blur(2px) saturate(120%);
+    backdrop-filter: blur(2px) saturate(120%);
+  }
+}
+.wcvd-lightbox__dialog{
+  position: relative; width: min(720px, 100%); max-height: min(90vh, 100%);
+  overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+  padding: 14px 14px max(16px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+.wcvd-lightbox__close{
+  position: absolute; top: -18px; right: -6px;
+  width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  color: #111; font-size: 22px; line-height: 1;
+  display: grid; place-items: center; z-index: 3; cursor: pointer;
+}
+.wcvd-lightbox__image{ margin-bottom: 12px; position: relative; z-index: 1; }
+.wcvd-lightbox__image img{
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  aspect-ratio: 1/1; object-fit: cover;
+}
+.wcvd-lightbox__info{ display: grid; gap: 10px; }
+.wcvd-lightbox__info .woocommerce-variation-description{ display: none !important; }
+
+/* ================== STICKY (DESKTOP) ================== */
+@media (min-width:1024px){
+  .summary.entry-summary{
+    position: static !important;
+    top: auto !important;
+  }
+}
+.product-main .row.content-row{
+  overflow: visible !important;
+  align-items: flex-start;
+  transform: none !important;
+}
+@media (min-width:1024px){
+  .product-gallery{ position: relative; z-index: 2; }
+}
+.product-main .row.content-row > .product-info.summary.col-fit.col.entry-summary.product-summary.text-left{
+  position: relative;
+  align-self: flex-start;
+  min-height: var(--wcvd-minh, auto);
+}
+@media (min-width:1024px){
+  .product-info .wcvd-sticky-inner{
+    position: sticky;
+    top: var(--wcvd-sticky-top, 24px);
+    z-index: 3;
+    width: 100%; max-width: 100%;
+  }
+}
+@media (max-width:1023.98px){
+  .product-info .wcvd-sticky-inner{
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+/* ================== NÚT "XEM THÊM" ================== */
+.wcvd-loadmore {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 20px auto 0; padding: 10px 28px; border-radius: 999px;
+  font-weight: 700; font-size: 15px; line-height: 1.3; cursor: pointer;
+  color: #fff; background: linear-gradient(to bottom, #0070ba, #005fa3);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1); transition: all 0.25s ease; border: none;
+}
+.wcvd-loadmore:hover { background: linear-gradient(to bottom, #0079c2, #006bb2); transform: translateY(-1px); box-shadow: 0 5px 12px rgba(0,0,0,0.15); }
+.wcvd-loadmore:active { transform: translateY(0); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.wcvd-loadmore[disabled], .wcvd-loadmore:disabled { opacity: 0.6; cursor: not-allowed; background: #ccc !important; box-shadow: none; }
+.wcvd-loadmore[data-remaining]:after { content: " (" attr(data-remaining) ")"; font-weight: 600; color: rgba(255,255,255,0.85); }
+
+/* ================== POPUP MOBILE ================== */
+.wcvd-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  z-index: 9998;
+}
+
+/* vỏ popup */
+.wcvd-popup {
+  position: fixed;
+  top: 6vh; /* gần hơn trên mobile */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  padding: 16px;
+  max-width: min(720px, 92vw);
+  width: 100%;
+  max-height: 92vh; /* giới hạn tổng chiều cao */
+  display: none;
+  z-index: 9999;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+  touch-action: pan-y; /* cho phép vuốt dọc */
+}
+
+/* vùng cuộn bên trong popup */
+.wcvd-popup-inner {
+  position: relative;
+  display: grid;
+  gap: 12px; /* ảnh trên, summary dưới */
+  height: 88vh;                 /* đảm bảo luôn có vùng cuộn */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* Ảnh biến thể ở trên */
+.wcvd-popup-media img.wcvd-popup-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+/* Nút đóng */
+.wcvd-popup-close{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #000;
+  color: #fff;
+  padding: 6px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* Move summary gốc vào popup */
+.wcvd-popup-summary-host .summary.entry-summary{
+  margin: 0;
+  padding: 0;
+}
+.wcvd-summary-placeholder{ display: none; }
+
+/* Ẩn các phần trong product info khi ở TRONG popup */
+.wcvd-popup .woocommerce-breadcrumb,
+.wcvd-popup .rank-math-breadcrumb,
+.wcvd-popup .breadcrumbs,
+.wcvd-popup .product-title,
+.wcvd-popup .product_title,
+.wcvd-popup .entry-title,
+.wcvd-popup .product-divider,
+.wcvd-popup .is-divider,
+.wcvd-popup .divider,
+.wcvd-popup .woocommerce-variation-description
+.wcvd-popup .product_meta {
+  display: none !important;
+}
+
+/* ================== GIÁ BIẾN THỂ THAY CHO KHOẢNG GIÁ CHA ================== */
+/* Khi JS đã inject giá biến thể lên .summary .price, ẩn giá tại khu vực cũ của Woo */
+.summary.entry-summary.wcvd-price-injected .single_variation .price,
+.summary.entry-summary.wcvd-price-injected .woocommerce-variation-price {
+  display: none !important;
+}
+/* Có thể tinh chỉnh style của giá ở vùng .summary .price khi đã inject */
+.summary.entry-summary.wcvd-price-injected .price {
+  /* ví dụ: font-weight: 800; font-size: 1.1em; */
+}
